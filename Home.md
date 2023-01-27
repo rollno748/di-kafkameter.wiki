@@ -1,16 +1,11 @@
 Welcome to the di-kafkameter wiki!
 
+## Introduction
+DI-Kafkameter is a JMeter plugin that allows you to test and measure the performance of Apache Kafka. The latest version of the plugin has added a consumer sampler, security configuration options and support for multiple topics.
 
-## Producer Elements
 
-Configure Kafka properties by Adding KafkaProducerConfig Element.
-
-* Provide a variable name used to refer to this config's kafka producer client (Necessary to change if more than one kafka producer client is desired)
-* Provide the list of kafka brokers (If you have more than one, provide it in comma separated format)
-* Additional kafka client configs can be added to the producer by adding entries in AdditionalConfigs table. 
-* Refer the list of additional kafka client configs which can be added to Kafka producer from the below Producer config properties section.
-
-Add and Configure KafkaProducer Sampler to the thread group
+## How to use ?
+Add and Configure Kafka Producer Sampler to the thread group
 
 * Provide a variable name of the kafka producer client to use (Same as one defined in a KafkaProducerConfig element)
 * Provide the kafka topic to which the messages need to be posted
