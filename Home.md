@@ -87,68 +87,75 @@ Supported Producer properties which can be added to Additional Properties field.
 
 | Property | Available Options | Default | 
 | ------ | ------ | ------ |
-| key.serializer |  | 
-| value.serializer |  |
-| bootstrap.servers |  |
-| buffer.memory |  |33554432
-| compression.type | [none, gzip, snappy, lz4, zstd] | none
-| retries |  |2147483647
-| ssl.key.password |  |
-| ssl.keystore.certificate.chain |  |
-| ssl.keystore.key |  |
-| ssl.keystore.location |  |
-| ssl.keystore.password |  |
-| ssl.truststore.certificates |  |
-| ssl.truststore.location |  |
-| ssl.truststore.password |  |
-| batch.size |  |16384
-| client.dns.lookup | [use_all_dns_ips, resolve_canonical_bootstrap_servers_only] | use_all_dns_ips |
-| client.id |  | "" |
-| connections.max.idle.ms |  | 540000 |
-| delivery.timeout.ms |  |120000 | 
-| linger.ms |  | 0 |
-| max.block.ms |  | 60000 |
-| max.request.size |  |1048576 |
-| partitioner.class |  |null |
-| partitioner.ignore.keys |  | false |
-| receive.buffer.bytes |  |32768 |
-| request.timeout.ms |  | 30000 |
-| sasl.client.callback.handler.class |  | null |
-| sasl.jaas.config |  |null |
-| sasl.kerberos.service.name |  |null |
-| sasl.login.callback.handler.class |  |null |
-| sasl.login.class |  |null |
-| sasl.mechanism |  |GSSAPI |
-| sasl.oauthbearer.jwks.endpoint.url |  |null |
-| sasl.oauthbearer.token.endpoint.url |  |null |
+| acks | [0, 1, -1] | 1 |
+| batch.size | positive integer | 16384 |
+| bootstrap.servers | comma-separated host:port pairs | localhost:9092 |
+| buffer.memory | positive long | 33554432 |
+| client.id | string | "" |
+| compression.type | [none, gzip, snappy, lz4, zstd] | none |
+| connections.max.idle.ms | positive long | 540000 |
+| delivery.timeout.ms | positive long | 120000 |
+| enable.idempotence | [true, false] | false |
+| interceptor.classes | fully-qualified class names | [] |
+| key.serializer | fully-qualified class name | org.apache.kafka.common.serialization.StringSerializer |
+| linger.ms | non-negative integer | 0 |
+| max.block.ms | non-negative long | 60000 |
+| max.in.flight.requests.per.connection | positive integer | 5 |
+| max.request.size | positive integer | 1048576 |
+| metadata.fetch.timeout.ms | positive long | 60000 |
+| metadata.max.age.ms | positive long | 300000 |
+| partitioner.class | fully-qualified class name | org.apache.kafka.clients.producer.internals.DefaultPartitioner |
+| receive.buffer.bytes | positive integer | 32768 |
+| reconnect.backoff.ms | non-negative long | 50 |
+| request.timeout.ms | positive integer | 30000 |
+| retries | non-negative integer | 0 |
+| sasl.jaas.config | string | null |
+| sasl.kerberos.kinit.cmd | string | /usr/bin/kinit |
+| sasl.kerberos.min.time.before.relogin | positive long | 60000 |
+| sasl.kerberos.service.name | string | null |
+| sasl.mechanism | [GSSAPI, PLAIN, SCRAM-SHA-256, SCRAM-SHA-512] | GSSAPI |
 | security.protocol | [PLAINTEXT, SSL, SASL_PLAINTEXT, SASL_SSL] | PLAINTEXT |
-| send.buffer.bytes |  |131072 |
-| socket.connection.setup.timeout.max.ms |  |30000 | 
-| socket.connection.setup.timeout.ms |  |10000 |
-| ssl.enabled.protocols |  | TLSv1.2,TLSv1.3 |
-| ssl.keystore.type |  |JKS |
-| ssl.protocol |  |TLSv1.3 |
-| ssl.provider |  |null|
-| ssl.truststore.type |  |JKS|
-| acks | [all, -1, 0, 1] | all|
-| enable.idempotence |  |true |
-| interceptor.classes |  |""|
-| max.in.flight.requests.per.connection |  |5
-| metadata.max.age.ms |  |300000 |
-| metadata.max.idle.ms |  |300000 |
-| metric.reporters |  |""|
-| metrics.num.samples |  |2|
-| metrics.recording.level | [INFO, DEBUG, TRACE] |INFO |
-| metrics.sample.window.ms||30000 |
-| partitioner.adaptive.partitioning.enable||true|
+| sender.flush.timeout.ms | non-negative long | 0 |
+| send.buffer.bytes | positive integer | 131072 |
+| value.serializer | fully-qualified class name | org.apache.kafka.common.serialization.StringSerializer |
 
 ## Consumer Properties
+Supported Consumer properties which can be added to Additional Properties field.
+
 | Property | Available Options | Default | 
 | ------ | ------ | ------ |
-| Dropbox | [plugins/dropbox/README.md][PlDb] |
-| GitHub | [plugins/github/README.md][PlGh] |
-| Google Drive | [plugins/googledrive/README.md][PlGd] |
-| OneDrive | [plugins/onedrive/README.md][PlOd] |
-| Medium | [plugins/medium/README.md][PlMe] |
-| Google Analytics | [plugins/googleanalytics/README.md][PlGa] |
+| auto.commit.interval.ms | positive integer | 5000 |
+| auto.offset.reset | [earliest, latest, none] | latest |
+| bootstrap.servers | comma-separated host:port pairs | localhost:9092 |
+| check.crcs | [true, false] | true |
+| client.id | string | "" |
+| connections.max.idle.ms | positive long | 540000 |
+| enable.auto.commit | [true, false] | true |
+| exclude.internal.topics | [true, false] | true |
+| fetch.max.bytes | positive long | 52428800 |
+| fetch.max.wait.ms | non-negative integer | 500 |
+| fetch.min.bytes | non-negative integer | 1 |
+| group.id | string | "" |
+| heartbeat.interval.ms | positive integer | 3000 |
+| interceptor.classes | fully-qualified class names | [] |
+| isolation.level | [read_uncommitted, read_committed] | read_uncommitted |
+| key.deserializer | fully-qualified class name | org.apache.kafka.common.serialization.StringDeserializer |
+| max.partition.fetch.bytes | positive integer | 1048576 |
+| max.poll.interval.ms | positive long | 300000 |
+| max.poll.records | positive integer | 500 |
+| metadata.max.age.ms | positive long | 300000 |
+| metadata.fetch.timeout.ms | positive long | 60000 |
+| receive.buffer.bytes | positive integer | 32768 |
+| reconnect.backoff.ms | non-negative long | 50 |
+| request.timeout.ms | positive integer | 30000 |
+| retry.backoff.ms | non-negative long | 100 |
+| sasl.jaas.config | string | null |
+| sasl.kerberos.kinit.cmd | string | /usr/bin/kinit |
+| sasl.kerberos.min.time.before.relogin | positive long | 60000 |
+| sasl.kerberos.service.name | string | null |
+| sasl.mechanism | [GSSAPI, PLAIN, SCRAM-SHA-256, SCRAM-SHA-512] | GSSAPI |
+| security.protocol | [PLAINTEXT, SSL, SASL_PLAINTEXT, SASL_SSL] | PLAINTEXT |
+| send.buffer.bytes | positive integer | 131072 |
+| session.timeout.ms | positive integer | 10000 |
+| value.deserializer | fully-qualified class name | org.apache.kafka.common.serialization.StringDeserializer |
 
