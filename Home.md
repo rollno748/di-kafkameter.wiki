@@ -16,6 +16,7 @@ DI-Kafkameter is a JMeter plugin that allows you to test and measure the perform
 To publish/send a message to kafka topic you need to add producer components to the testplan. The Kafka Producer config is responsible to hold the connection information, which includes security and other properties required to talk to the broker.
 The Kakfa Producer Sampler helps to send messages to the topic with the connection established using Config element.
 
+![image](https://user-images.githubusercontent.com/18440913/215481504-d69a84d3-5101-45a2-83dc-3ae8cfa762de.png)
 
 > Right click on Test Plan -> Add -> Config Element -> Kafka Producer Config
 
@@ -31,6 +32,8 @@ For JAAS Security, You need to add the below key and value to the Additional Pro
 Config key: sasl.jaas.config
 Config value: org.apache.kafka.common.security.scram.ScramLoginModule required username="<USERNAME>" password="<PASSWORD>";
 ```
+
+![image](https://user-images.githubusercontent.com/18440913/215481658-f84c6302-55f3-45e0-aab5-4f7b872c3bc9.png)
 
 > Right click on Test Plan -> Add -> Sampler -> Kafka Producer Sampler
 
@@ -49,6 +52,8 @@ Config value: org.apache.kafka.common.security.scram.ScramLoginModule required u
 
 To Consume/Read a message from kafka topic you need to add Consumer components to the testplan. The Kafka Consumer config is responsible to hold the connection information, which includes security and other properties required to talk to the broker.
 The Kakfa Consumer Sampler helps to read messages from the topic with the connection established using Config element.
+
+![image](https://user-images.githubusercontent.com/18440913/215481284-6ba87247-bd04-4faa-8fa5-29ce6ad8ed38.png)
 
 > Right click on Test Plan -> Add -> Config Element -> Kafka Consumer Config
 
@@ -72,6 +77,8 @@ For JAAS Security, You need to add the below key and value to the Additional Pro
 Config key: sasl.jaas.config
 Config value: org.apache.kafka.common.security.scram.ScramLoginModule required username="<USERNAME>" password="<PASSWORD>";
 ```
+
+![image](https://user-images.githubusercontent.com/18440913/215481805-86ef70da-b0c8-43fd-90b7-774d8406a069.png)
 
 > Right click on Test Plan -> Add -> Sampler -> Kafka Consumer Sampler
 
