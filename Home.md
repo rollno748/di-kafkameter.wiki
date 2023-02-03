@@ -4,17 +4,20 @@
 DI-Kafkameter is a JMeter plugin that allows you to test and measure the performance of Apache Kafka. 
 
 ## Components
-- Producer Compponent
+The DI-Kafkameter comprises of 2 components, which are
+
+- Producer Component
     1. Kafka Producer Config
     2. Kafka Producer Sampler
 - Consumer Component
     1. Kafka Consumer Config
     2. Kafka Consumer Sampler 
 
-## Publish a Message to a Topic
+## Producer Component (Publish a Message to a Topic)
 
-To publish/send a message to kafka topic you need to add producer components to the testplan. The Kafka Producer config is responsible to hold the connection information, which includes security and other properties required to talk to the broker.
-The Kakfa Producer Sampler helps to send messages to the topic with the connection established using Config element.
+To publish/send a message to a Kafka topic you need to add producer components to the testplan. 
+- The Kafka Producer config is responsible to hold the connection information, which includes security and other properties required to talk to the broker.
+- The Kakfa Producer Sampler helps to send messages to the topic with the connection established using Config element.
 
 ![image](https://user-images.githubusercontent.com/18440913/215481504-d69a84d3-5101-45a2-83dc-3ae8cfa762de.png)
 
@@ -26,7 +29,7 @@ The Kakfa Producer Sampler helps to send messages to the topic with the connecti
 
 > Provide a Client ID (Make it unique, to define where you sending the message from)
 
-> Select the right security to connect to brokers (This will be completely based on how kafka security is defined)
+> Select the right security to connect to brokers (This will be completely based on how Kafka security is defined)
 ```
 For JAAS Security, You need to add the below key and value to the Additional Properties
 Config key: sasl.jaas.config
@@ -48,10 +51,11 @@ Config value: org.apache.kafka.common.security.scram.ScramLoginModule required u
 > Message Headers (Optional) - This helps in adding headers to the messages which are being pushed (Supports more than one header)
 
 
-## Read Message from a topic
+## Consumer Component (Read Message from a topic)
 
-To Consume/Read a message from kafka topic you need to add Consumer components to the testplan. The Kafka Consumer config is responsible to hold the connection information, which includes security and other properties required to talk to the broker.
-The Kakfa Consumer Sampler helps to read messages from the topic with the connection established using Config element.
+To Consume/Read a message from a Kafka topic you need to add Consumer components to the testplan. 
+- The Kafka Consumer config is responsible to hold the connection information, which includes security and other properties required to talk to the broker.
+- The Kafka Consumer Sampler helps to read messages from the topic with the connection established using Config element.
 
 ![image](https://user-images.githubusercontent.com/18440913/215481284-6ba87247-bd04-4faa-8fa5-29ce6ad8ed38.png)
 
@@ -67,11 +71,11 @@ The Kakfa Consumer Sampler helps to read messages from the topic with the connec
 
 > No Of Messages to Poll - This allows you to define the number of messages to read within a request (Defaults to 1)
 
-> Select the right security to connect to brokers (This will be completely based on how kafka security is defined)
+> Select the right security to connect to brokers (This will be completely based on how Kafka security is defined)
 
 > Auto Commit - This will set the offset as read, once the message is consumed
 
-> Select the right security to connect to brokers (This will be completely based on how kafka security is defined)
+> Select the right security to connect to brokers (This will be completely based on how Kafka security is defined)
 ```
 For JAAS Security, You need to add the below key and value to the Additional Properties
 Config key: sasl.jaas.config
@@ -86,7 +90,7 @@ Config value: org.apache.kafka.common.security.scram.ScramLoginModule required u
 
 > Poll timeout - This helps to set the polling timeout for consumer to read from topic (Defaults to 100 ms)
 
-> Commit Type - Defines the Commti type (Sync/Async)
+> Commit Type - Defines the Commit type (Sync/Async)
 
 ## Producer Properties
 Supported Producer properties which can be added to Additional Properties field.
