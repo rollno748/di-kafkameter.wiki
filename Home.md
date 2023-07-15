@@ -13,7 +13,7 @@ The DI-Kafkameter comprises of 2 components, which are
     1. Kafka Consumer Config
     2. Kafka Consumer Sampler 
 
-## Producer Component (Publish a Message to a Topic)
+## Producer Component (Publish Message to a Topic)
 
 To publish/send a message to a Kafka topic you need to add producer components to the testplan. 
 - The Kafka Producer config is responsible to hold the connection information, which includes security and other properties required to talk to the broker.
